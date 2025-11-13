@@ -1,0 +1,56 @@
+import { Terminal } from "@es-js/terminal"
+import { obtenerJson } from "https://desarrollo-aplicaciones.vercel.app/2024/code/obtener-json.js"
+
+// Función principal
+async function inicio() {
+  Terminal.limpiar()
+  Terminal.escribir("¡Hola! Ingresa tu DNI, sin puntos. Sólo números:")
+  Terminal.escribir("> ")
+
+  // Leer el DNI ingresado
+  var dni = await Terminal.leer()
+
+  Terminal.escribir("Cargando...\n")
+
+  // Si el DNI coincide con el correcto
+  if (dni ="44555666") {
+    // Datos del usuario
+    const nombre = "Prueba"
+    const palabraSecreta = "hola-123"
+
+    Terminal.escribir(`Hola ${nombre}, tu palabra secreta es:`)
+    Terminal.escribir(palabraSecreta + "\n")
+
+    await mostrarCotizacion()
+  } else {
+    Terminal.escribir("❌ DNI no encontrado o incorrecto.\n")
+  }
+
+  Terminal.escribir("Presiona ENTER para volver a intentar...")
+  await Terminal.leerEnter()
+  inicio()
+}
+
+// Función para mostrar la cotización del dólar blue
+async function mostrarCotizacion() {
+  try {
+    Terminal.escribir(" Obteniendo cotización del dólar blue...\n")
+
+    // API pública de cotización del dólar blue
+    const data = await obtenerJson("https://api.bluelytics.com.ar/v2/latest")
+
+    const compra = data.blue.value_buy
+    const venta = data.blue.value_sell
+    const fecha = data.last_update
+    const     promedio = (compra + venta)/2
+    Terminal.escribir(` Última actualización: ${fecha}`)
+    Terminal.escribir(` Dólar Blue - Compra: $${compra}`)
+    Terminal.escribir(` Dólar Blue - Venta: $${venta}\n`)
+    Terminal.escribir(` Dólar Blue - Promedio: $${promedio}`)
+  } catch (error) {
+    Terminal.escribir("⚠️ Error al obtener la cotización del dólar blue.")
+  }
+}
+
+// Ejecutar
+inicio()
