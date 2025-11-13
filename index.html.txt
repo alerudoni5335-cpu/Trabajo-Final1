@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trabajo Final - Ale Rudoni</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Trabajo Final</h1>
+  </header>
+
+  <main>
+    <h2>Archivo: ale</h2>
+    <p>Este sitio muestra el contenido del trabajo final subido a GitHub.</p>
+
+    <a href="ale" download>Descargar archivo original</a>
+  </main>
+
+  <footer>
+    <p>© 2025 - Proyecto final</p>
+  </footer>
+</body>
+</html>
